@@ -22,5 +22,15 @@ resource "aws_servicecatalog_product" "servicecatalog_products" {
     template_url                = each.value.provisioning_artifact_parameters.template_url
     type                        = each.value.provisioning_artifact_parameters.type
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
